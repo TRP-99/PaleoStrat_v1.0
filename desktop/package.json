@@ -14,6 +14,11 @@
     "electron": "^42.11.16",
     "electron-builder": "^26.18.0"
   },
+  "overrides": {
+    "glob": "15.0.3",
+    "minimatch": "11.0.13",
+    "tar": "8.1.8"
+  },
   "build": {
     "appId": "org.paleostrat.workbench",
     "productName": "PaleoStrat",
