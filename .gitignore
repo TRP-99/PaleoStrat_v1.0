@@ -1,0 +1,11 @@
+node_modules/
+build/
+dist/
+dev-dist/
+.vite/
+coverage/
+.DS_Store
+*.log
+*.tsbuildinfo
+.env*
+!.env.example

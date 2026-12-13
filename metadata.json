@@ -1,0 +1,6 @@
+{
+  "name": "PaleoStrat",
+  "description": "Unified palaeoecological data analysis, transfer-function modelling, age-depth calibration, and publication-grade stratigraphic plotting workbench.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

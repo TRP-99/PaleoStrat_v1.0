@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use PaleoStrat in published research or teaching, please cite it using these metadata."
+title: "PaleoStrat — Unified Palaeoecological Data Analysis & Stratigraphic Workbench"
+version: 1.0.0
+date-released: 2026-12-13
+license: MIT
+authors:
+  - family-names: Pillay
+    given-names: T.R
+keywords:
+  - palaeoecology
+  - stratigraphy
+  - transfer functions
+  - age-depth modeling
+  - radiocarbon calibration
+  - relative sea level
+  - foraminifera
+  - palynology
+  - progressive web app
