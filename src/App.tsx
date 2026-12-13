@@ -641,8 +641,19 @@ export default function App() {
       <OfflineIndicator />
 
       <footer className="no-print border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 py-2 text-[11px] text-slate-500 dark:text-slate-400 flex flex-wrap items-center justify-between gap-2">
-        <span>
-          <strong className="font-semibold text-slate-700 dark:text-slate-200">PaleoStrat</strong> by T.R Pillay · Open-Source MIT License
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+          <span>
+            <strong className="font-semibold text-slate-700 dark:text-slate-200">PaleoStrat</strong> by T.R Pillay · MIT License
+          </span>
+          <span aria-hidden="true">·</span>
+          <a
+            href="https://doi.org/10.5281/zenodo.25155495"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-sky-700 dark:text-sky-400 hover:underline"
+          >
+            DOI: 10.5281/zenodo.25155495
+          </a>
         </span>
         <span>
           All statistical, chronological, and stratigraphic computations run locally in your browser.

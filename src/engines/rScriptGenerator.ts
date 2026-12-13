@@ -68,6 +68,7 @@ export function generateReproducibleRScript(params: {
 
   const header = `# =====================================================================
 # PaleoStrat by T.R Pillay — Reproducible R Script (MIT License)
+# Cite    : Pillay, T.R (2026). https://doi.org/10.5281/zenodo.25155495
 # Project : ${project?.name ?? core.name}
 # Site    : ${project?.siteName ?? 'Core Workspace'}
 # Core    : ${core.name} (${coreCode})

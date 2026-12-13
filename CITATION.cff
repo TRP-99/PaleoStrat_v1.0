@@ -4,6 +4,12 @@ title: "PaleoStrat — Unified Palaeoecological Data Analysis & Stratigraphic Wo
 version: 1.0.0
 date-released: 2026-12-13
 license: MIT
+doi: 10.5281/zenodo.25155495
+url: "https://doi.org/10.5281/zenodo.25155495"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25155495
+    description: Zenodo software archive DOI
 authors:
   - family-names: Pillay
     given-names: T.R

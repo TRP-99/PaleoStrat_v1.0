@@ -1,0 +1,28 @@
+{
+  "title": "PaleoStrat: Unified Palaeoecological Data Analysis & Stratigraphic Workbench",
+  "description": "Open-source browser, offline PWA, and Electron desktop workbench for palaeoecological stratigraphy, Bayesian/spline age-depth modelling with radiocarbon calibration and sedimentary hiatuses, WA/WA-PLS/MAT/PLS transfer functions with MinDC diagnostics, SWLI-to-RSL coastal sea-level reconstruction, geochemistry/biomarker paleocalibrations, pollen biomization, constrained CONISS zonation, ordination, and reproducible CRAN R script generation.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Pillay, T.R"
+    }
+  ],
+  "keywords": [
+    "palaeoecology",
+    "stratigraphy",
+    "transfer functions",
+    "age-depth modeling",
+    "radiocarbon calibration",
+    "relative sea level",
+    "foraminifera",
+    "palynology",
+    "diatoms",
+    "chironomids",
+    "paleoclimate",
+    "progressive web app"
+  ],
+  "notes": "Includes five benchmark training and core datasets plus reproducible CRAN R script export (rioja, analogue, vegan, rbacon, Bchron, betapart, rintcal)."
+}

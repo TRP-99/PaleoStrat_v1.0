@@ -1,5 +1,7 @@
 # PaleoStrat
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25155495.svg)](https://doi.org/10.5281/zenodo.25155495)
+
 **Created by T.R Pillay** — *Unified palaeoecological data analysis, transfer-function modelling, age-depth calibration, and publication-grade stratigraphic workbench.*
 
 PaleoStrat runs **100% client-side in any modern browser** with zero backend infrastructure, zero subscriptions, and built-in **offline Progressive Web App (PWA)** support—making it immediately plug-and-play for university labs, teaching workshops, field stations, and independent researchers.
@@ -114,6 +116,7 @@ Prefer a traditional double-click desktop installer (`PaleoStrat-Setup-1.0.0.exe
 │   ├── hooks/usePWAInstall.ts     # Install prompt, Electron detection & online status hooks
 │   ├── types/paleo.ts             # Core domain schema & types
 │   └── utils/fileParsers.ts       # .xlsx/.ods/.csv parsing & figure exports
+├── .zenodo.json                   # Zenodo automatic DOI release metadata
 ├── CITATION.cff                   # GitHub / Zenodo citation metadata
 ├── CONTRIBUTING.md                # Contributor & scientific validation guide
 ├── LICENSE                        # MIT License
@@ -122,10 +125,25 @@ Prefer a traditional double-click desktop installer (`PaleoStrat-Setup-1.0.0.exe
 
 ---
 
-## Citation & License
+## Citation, Zenodo DOI & License
 
 If you use PaleoStrat in published research or teaching, please cite:
 
-> Pillay, T.R (2026). *PaleoStrat: Unified Palaeoecological Data Analysis & Stratigraphic Workbench* (v1.0.0). MIT License. (See [`CITATION.cff`](./CITATION.cff).)
+> Pillay, T.R (2026). *PaleoStrat: Unified Palaeoecological Data Analysis & Stratigraphic Workbench* (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25155495
+
+```bibtex
+@software{pillay_2026_paleostrat,
+  author       = {Pillay, T.R},
+  title        = {PaleoStrat: Unified Palaeoecological Data Analysis \& Stratigraphic Workbench},
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.25155495},
+  url          = {https://doi.org/10.5281/zenodo.25155495}
+}
+```
+
+### Zenodo Archiving Setup
+- Linked via [`.zenodo.json`](./.zenodo.json) and [`CITATION.cff`](./CITATION.cff). New GitHub Releases (`v*`) automatically archive and update the concept DOI record on Zenodo.
 
 Released under the **MIT License** — see [`LICENSE`](./LICENSE).

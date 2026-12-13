@@ -1,8 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import {
   BookMarked,
+  Check,
   Clock,
   Compass,
+  Copy,
   Database,
   Download,
   FileSpreadsheet,
@@ -45,6 +47,10 @@ export const PaleoStratManualModal: React.FC<PaleoStratManualModalProps> = ({
 }) => {
   const [chapter, setChapter] = useState<ManualChapterId>('workflow');
   const [searchTerm, setSearchTerm] = useState('');
+  const [citeCopied, setCiteCopied] = useState(false);
+
+  const citationText =
+    'Pillay, T.R (2026). PaleoStrat: Unified Palaeoecological Data Analysis & Stratigraphic Workbench (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25155495';
 
   const filteredPractice = useMemo(() => {
     const q = searchTerm.trim().toLowerCase();
@@ -78,7 +84,7 @@ export const PaleoStratManualModal: React.FC<PaleoStratManualModalProps> = ({
 <body>
 <header>
   <h1>PaleoStrat Scientific Reference &amp; User Manual</h1>
-  <p>By T.R Pillay · Multi-Proxy Stratigraphy, Radiocarbon &amp; Sea-Level Chronology, Quantitative Reconstructions, and Publication Diagrams</p>
+  <p>By T.R Pillay · DOI: <a href="https://doi.org/10.5281/zenodo.25155495">10.5281/zenodo.25155495</a> · Multi-Proxy Stratigraphy, Radiocarbon &amp; Sea-Level Chronology, Quantitative Reconstructions, and Publication Diagrams</p>
 </header>
 <h2>1. Flexible Spreadsheet Import (No Fixed Template)</h2>
 <p>Import <code>.xlsx</code>, <code>.xls</code>, <code>.ods</code>, <code>.csv</code>, or <code>.tsv</code> files directly in <strong>Data Matrix</strong> or <strong>Reconstructions</strong>. Pick any worksheet tab, select your header row, and manually map columns (Depth, Age, Volume, Spike, LOI, Taxa/Proxies, or Modern Site &amp; Environmental targets). Missing values stay <code>NA</code> rather than converting silently to <code>0</code>.</p>
@@ -171,11 +177,31 @@ export const PaleoStratManualModal: React.FC<PaleoStratManualModalProps> = ({
                   Every calculation runs locally in your browser. Beginners never need code; optional CRAN R scripts are tucked behind the <strong>R Script</strong> button across Age-Depth, Ordination, Stratigraphic Plot, and Reconstructions.
                 </p>
               </div>
-              <div className="pt-2.5 border-t border-slate-200 dark:border-slate-800 space-y-1">
+              <div className="pt-2.5 border-t border-slate-200 dark:border-slate-800 space-y-1.5">
                 <div className="font-semibold text-slate-700 dark:text-slate-300">How to Cite</div>
                 <p className="leading-relaxed">
-                  Pillay, T.R (2026). <em>PaleoStrat</em> (v1.0.0): Open-Source Palaeoecological &amp; Stratigraphic Workbench. MIT License.
+                  Pillay, T.R (2026). <em>PaleoStrat</em> (v1.0.0). Zenodo.{' '}
+                  <a
+                    href="https://doi.org/10.5281/zenodo.25155495"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-[10px] text-sky-700 dark:text-sky-400 hover:underline break-all"
+                  >
+                    https://doi.org/10.5281/zenodo.25155495
+                  </a>
                 </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard?.writeText(citationText);
+                    setCiteCopied(true);
+                    setTimeout(() => setCiteCopied(false), 1800);
+                  }}
+                  className="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
+                >
+                  {citeCopied ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
+                  {citeCopied ? 'Citation Copied' : 'Copy Citation'}
+                </button>
               </div>
             </div>
           </nav>
