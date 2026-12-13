@@ -3,6 +3,10 @@ build/
 dist/
 dev-dist/
 .vite/
+desktop/node_modules/
+desktop/dist/
+desktop/release/
+desktop/build/
 coverage/
 .DS_Store
 *.log

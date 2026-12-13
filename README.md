@@ -68,13 +68,30 @@ bun run preview
 
 > **Note on Subpath Deployments**: By default (`VITE_BASE_PATH=/`), PaleoStrat builds for domain roots (`localhost`, AI Studio, Netlify, Cloudflare Pages, or `<user>.github.io`). When deploying under a repository subpath such as `/paleostrat/`, set `VITE_BASE_PATH=/paleostrat/` before `npm run build` (handled automatically by `.github/workflows/deploy.yml`).
 
+### Option D — Downloadable Windows `.exe` Installer (Electron)
+Prefer a traditional double-click desktop installer (`PaleoStrat-Setup-1.0.0.exe` and `PaleoStrat-Portable-1.0.0.exe`)?
+1. In GitHub, open **Actions → Build Windows Desktop Installer (.exe) → Run workflow** (or push a version tag like `v1.0.0`).
+2. GitHub's free Windows runner automatically compiles the offline web bundle into `desktop/` and attaches both `.exe` files under your repository's **Releases** tab (and as an Actions artifact).
+3. On a Windows machine locally, you can also build the `.exe` directly:
+   ```bash
+   VITE_ELECTRON=true VITE_BASE_PATH=./ bun run build
+   node -e "const fs=require('fs');fs.cpSync('dist','desktop/dist',{recursive:true});fs.mkdirSync('desktop/build',{recursive:true});fs.copyFileSync('public/pwa-512x512.png','desktop/build/icon.png')"
+   npm --prefix desktop install
+   npm --prefix desktop run build:win
+   ```
+
 ---
 
 ## Project Architecture
 
 ```text
-├── .github/workflows/deploy.yml   # Automated GitHub Pages CI/CD build & deploy
-├── public/                        # Branded SVG favicon & 180/192/512px PWA icons
+├── .github/workflows/
+│   ├── deploy.yml                 # Automated GitHub Pages CI/CD web + PWA deploy
+│   └── release-windows-exe.yml    # Automated Windows Electron .exe installer build
+├── desktop/                       # Standalone Electron desktop & NSIS .exe wrapper
+│   ├── main.cjs                   # Desktop window, native menus, print/PDF & offline storage
+│   └── package.json               # Electron + electron-builder Windows configuration
+├── public/                        # Branded SVG favicon & 180/192/512px PWA/desktop icons
 ├── src/
 │   ├── components/                # Interactive workbench modules & modals
 │   │   ├── StratigraphicDiagramView.tsx
@@ -94,13 +111,13 @@ bun run preview
 │   │   ├── paleoReconstruction.ts # SWLI→PME→RSL, geochemistry, biomization
 │   │   ├── ordinationZonation.ts  # PCA, CA, DCA, NMDS, CONISS, IndVal, beta
 │   │   └── rScriptGenerator.ts    # Reproducible CRAN R script generator
-│   ├── hooks/usePWAInstall.ts     # Install prompt & online/offline status hooks
+│   ├── hooks/usePWAInstall.ts     # Install prompt, Electron detection & online status hooks
 │   ├── types/paleo.ts             # Core domain schema & types
 │   └── utils/fileParsers.ts       # .xlsx/.ods/.csv parsing & figure exports
 ├── CITATION.cff                   # GitHub / Zenodo citation metadata
 ├── CONTRIBUTING.md                # Contributor & scientific validation guide
 ├── LICENSE                        # MIT License
-└── vite.config.ts                 # Vite + Tailwind v4 + Workbox PWA config
+└── vite.config.ts                 # Vite + Tailwind v4 + Workbox PWA / Electron config
 ```
 
 ---

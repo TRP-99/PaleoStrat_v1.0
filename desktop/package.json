@@ -1,0 +1,59 @@
+{
+  "name": "paleostrat-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Electron desktop wrapper & Windows installer for PaleoStrat by T.R Pillay",
+  "author": "T.R Pillay",
+  "license": "MIT",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis portable --publish never"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "org.paleostrat.workbench",
+    "productName": "PaleoStrat",
+    "copyright": "Copyright © 2026 T.R Pillay",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.cjs",
+      "dist/**/*"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PaleoStrat",
+      "artifactName": "PaleoStrat-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "PaleoStrat-Portable-${version}.exe"
+    }
+  }
+}

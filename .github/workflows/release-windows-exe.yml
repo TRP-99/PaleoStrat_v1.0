@@ -1,0 +1,83 @@
+name: Build Windows Desktop Installer (.exe)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional GitHub Release tag to publish .exe downloads (e.g. v1.0.0; leave blank for Actions artifact only)'
+        required: false
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install web dependencies
+        shell: bash
+        run: |
+          if [ -f bun.lock ]; then
+            bun install --frozen-lockfile
+          elif [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Typecheck TypeScript
+        run: bun run lint
+
+      - name: Build offline Electron bundle
+        env:
+          VITE_ELECTRON: 'true'
+          VITE_BASE_PATH: './'
+        run: bun run build
+
+      - name: Prepare desktop resources
+        run: |
+          node -e "
+            const fs = require('fs');
+            fs.rmSync('desktop/dist', { recursive: true, force: true });
+            fs.cpSync('dist', 'desktop/dist', { recursive: true });
+            fs.mkdirSync('desktop/build', { recursive: true });
+            fs.copyFileSync('public/pwa-512x512.png', 'desktop/build/icon.png');
+          "
+
+      - name: Install Electron builder dependencies
+        run: npm --prefix desktop install --no-audit --no-fund
+
+      - name: Package Windows NSIS & Portable .exe
+        run: npm --prefix desktop run build:win
+
+      - name: Upload .exe build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: PaleoStrat-Windows-Installer
+          path: |
+            desktop/release/*.exe
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/') || inputs.release_tag != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag || github.ref_name }}
+          name: PaleoStrat ${{ inputs.release_tag || github.ref_name }} (Windows Desktop & Offline)
+          generate_release_notes: true
+          files: |
+            desktop/release/*.exe
