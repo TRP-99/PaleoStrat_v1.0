@@ -46,24 +46,24 @@ This repository includes `.github/workflows/deploy.yml` preconfigured for automa
 ### Option C — Local Plug-and-Play Workstation / Air-Gapped Lab Build
 
 #### Prerequisites
-- **Node.js** `>= 20` (LTS) and **npm** `>= 10`
+- **Node.js** `>= 20.19` or `>= 22` (LTS) — plus **Bun** `>= 1.2` (recommended, matches `bun.lock`) or **npm** `>= 10`
 
 #### Commands
 ```bash
-# 1. Install dependencies
-npm install
+# 1. Install dependencies (bun install matches bun.lock, or use npm install)
+bun install
 
 # 2. Launch local development workbench (http://localhost:3000)
-npm run dev
+bun run dev
 
 # 3. Verify TypeScript types
-npm run lint
+bun run lint
 
 # 4. Build standalone static web & offline PWA bundle into dist/
-npm run build
+bun run build
 
 # 5. Serve the production offline bundle locally (plug-and-play preview)
-npm run preview
+bun run preview
 ```
 
 > **Note on Subpath Deployments**: By default (`VITE_BASE_PATH=/`), PaleoStrat builds for domain roots (`localhost`, AI Studio, Netlify, Cloudflare Pages, or `<user>.github.io`). When deploying under a repository subpath such as `/paleostrat/`, set `VITE_BASE_PATH=/paleostrat/` before `npm run build` (handled automatically by `.github/workflows/deploy.yml`).
