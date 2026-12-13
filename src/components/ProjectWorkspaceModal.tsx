@@ -43,12 +43,16 @@ interface ProjectWorkspaceModalProps {
 
 type ModalTab = 'browser' | 'metadata' | 'checkpoints' | 'reports';
 
-function escapeHtml(text: string): string {
-  return text
+function escapeHtml(text: unknown): string {
+  return String(text ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+function safeFiniteNumber(value: unknown): number | null {
+  return typeof value === 'number' && Number.isFinite(value) ? value : null;
 }
 
 export const ProjectWorkspaceModal: React.FC<ProjectWorkspaceModalProps> = ({
@@ -336,10 +340,10 @@ export const ProjectWorkspaceModal: React.FC<ProjectWorkspaceModalProps> = ({
     ).toLocaleString()}</p>
   <p>${escapeHtml(activeProject.description || '')}</p>
   <p class="meta">Coordinates: ${
-    activeProject.latitude != null && activeProject.longitude != null
-      ? `${activeProject.latitude.toFixed(4)}°, ${activeProject.longitude.toFixed(4)}°`
+    safeFiniteNumber(activeProject.latitude) != null && safeFiniteNumber(activeProject.longitude) != null
+      ? `${safeFiniteNumber(activeProject.latitude)!.toFixed(4)}°, ${safeFiniteNumber(activeProject.longitude)!.toFixed(4)}°`
       : 'N/A'
-  } · Elevation: ${activeProject.elevation != null ? `${activeProject.elevation} m a.s.l.` : 'N/A'} · Keywords: ${escapeHtml(
+  } · Elevation: ${safeFiniteNumber(activeProject.elevation) != null ? `${escapeHtml(safeFiniteNumber(activeProject.elevation))} m a.s.l.` : 'N/A'} · Keywords: ${escapeHtml(
       activeProject.keywords || 'None'
     )}</p>
 
